@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020817;
+  --foreground: #e2e8f0;
 }
 
 @theme inline {
@@ -12,15 +12,110 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Shared modal fields keep labels and controls on separate, readable lines. */
+.field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+}
+
+.field-label.mb-0 {
+  margin-bottom: 0;
+}
+
+.field-input {
+  display: block;
+  width: 100%;
+  border: 1px solid #1e293b;
+  border-radius: 0.75rem;
+  background: #020617;
+  padding: 0.75rem 1rem;
+  color: #f1f5f9;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: #6366f1;
+}
+
+.field-input:disabled {
+  cursor: not-allowed;
+  color: #64748b;
+  opacity: 0.8;
+}
+
+.column-type-input {
+  width: 8rem;
+  flex-shrink: 0;
+}
+
+/* Slate 850 utility (between 800 and 900) */
+.bg-slate-850 {
+  background-color: #1a2030;
+}
+.border-slate-850 {
+  border-color: #1e2537;
+}
+.hover\:bg-slate-750:hover {
+  background-color: #222c3f;
+}
+.hover\:bg-slate-850:hover {
+  background-color: #1a2030;
+}
+
+/* Smooth scrollbar styling */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4f6785;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: #e0e7ff;
+}
+
+/* Keyframe: fade in up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* Subtle grid background for the login screen */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
 }
